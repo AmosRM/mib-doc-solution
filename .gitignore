@@ -1,0 +1,53 @@
+# Local copy of the official challenge repository.
+_challenge/
+
+# Challenge datasets and generated predictions.
+data/
+*.pdf
+*.zip
+predictions.jsonl
+evaluation.json
+case_scores.jsonl
+# Root-anchored: a bare "output/" also matches src/mib_pipeline/output/, which
+# silently excluded the prediction writer from every commit until 2026-08-01.
+/output/
+/outputs/
+reports/
+
+# Local models downloaded during experiments.
+.model-cache/
+
+# Python.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# IDE and operating-system files.
+.cursor/
+.idea/
+.vscode/
+.DS_Store
+
+# Build artifacts.
+build/
+dist/
+*.egg-info/
+
+# Local experiment scratch space and agent tooling state.
+tmp/
+.a5c/
+
+# Internal working notes and experimental build files. Kept locally, not
+# published: the public record is README.md, MEMO.md, HANDOFF.md, and
+# ATTRIBUTION.md.
+SUBMISSION_PLAN.md
+MIB_IMPLEMENTATION_PLAN.md
+PR51_FINDINGS_IMPLEMENTATION_PLAN.md
+RISK_OCR_V4_IMPLEMENTATION_PLAN.md
+Dockerfile.risk-ocr

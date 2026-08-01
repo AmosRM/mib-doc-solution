@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mib-pipeline"
+version = "0.1.0"
+description = "Offline MIB case-packet extraction and adjudication baseline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pymupdf==1.26.3",
+  "pytesseract==0.3.13",
+  "Pillow==11.3.0",
+  "rapidfuzz==3.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.4.1",
+  "jsonschema==4.25.0",
+]
+liteparse = [
+  "liteparse==2.9.0",
+]
+risk-ocr = [
+  "rapidocr==3.9.1",
+  "onnxruntime==1.27.0",
+  "opencv-python==4.13.0.92",
+]
+
+[project.scripts]
+mib-pipeline = "mib_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
